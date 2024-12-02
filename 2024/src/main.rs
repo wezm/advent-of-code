@@ -2,6 +2,7 @@ use std::env;
 use std::path::PathBuf;
 
 mod day1;
+mod day2;
 
 fn main() {
     let Some(input) = env::args().skip(1).next().map(PathBuf::from) else {
@@ -20,6 +21,7 @@ fn main() {
 
     match day {
         1 => day1::main(&input),
+        2 => day2::main(&input),
         _ => {
             eprintln!("Unknown day {day}");
             return;
