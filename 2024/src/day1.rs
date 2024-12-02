@@ -1,3 +1,4 @@
+use std::collections::HashMap;
 use std::fs::File;
 use std::io::{BufRead, BufReader};
 use std::path::Path;
@@ -27,4 +28,16 @@ pub fn main(input: &Path) {
         .sum();
 
     println!("Part 1: {part1}");
+
+    let counts = group2.into_iter().fold(HashMap::new(), |mut counts, n| {
+        *counts.entry(n).or_insert(0) += 1;
+        counts
+    });
+
+    let part2: i32 = group1
+        .iter()
+        .copied()
+        .map(|n| counts.get(&n).copied().unwrap_or(0) * n)
+        .sum();
+    println!("Part 2: {part2}");
 }
