@@ -1,4 +1,5 @@
 mod day1;
+mod day2;
 
 use std::path::PathBuf;
 
@@ -19,6 +20,7 @@ fn main() -> Result<(), BoxError> {
 
     match day {
         1 => day1::run(&path),
+        2 => day2::run(&path),
         _ => return Err("invalid day number".into()),
     }
 }
