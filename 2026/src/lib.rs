@@ -1,12 +1,8 @@
-use std::fs;
+use std::{fs, path::Path};
 
 pub type BoxError = Box<dyn std::error::Error>;
 
-pub fn parse_numeric_input() -> Result<Vec<i32>, BoxError> {
-    let path = std::env::args_os()
-        .skip(1)
-        .next()
-        .ok_or_else(|| "missing input path".to_string())?;
+pub fn parse_numeric_input(path: &Path) -> Result<Vec<i32>, BoxError> {
     let input = fs::read_to_string(&path)?;
     let numbers = input
         .lines()

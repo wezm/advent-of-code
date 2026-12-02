@@ -1,9 +1,10 @@
 use std::collections::BTreeMap;
+use std::path::Path;
 
 use aoc2026::BoxError;
 
-fn main() -> Result<(), BoxError> {
-    let ids = aoc2026::parse_numeric_input()?;
+pub fn run(path: &Path) -> Result<(), BoxError> {
+    let ids = aoc2026::parse_numeric_input(path)?;
     let counts = ids.iter().fold(BTreeMap::new(), |mut acc, &id| {
         *acc.entry(id).or_insert(0) += 1;
         acc
